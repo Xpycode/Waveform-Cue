@@ -63,7 +63,7 @@ struct MonitorRepresentable: NSViewRepresentable {
         init(model: EditorModel) { self.model = model }
 
         func wire(_ view: MonitorView) {
-            view.onOpen = { [weak model] url in model?.load(url: url) }
+            view.onDrop = { [weak model] urls in model?.addAudio(urls) }
             view.onChoose = { [weak model] in model?.chooseAudio() }
             // A timeline position; the monitor only scrubs inside the trimmed music.
             view.onSeek = { [weak model] position in model?.seek(frame: position) }

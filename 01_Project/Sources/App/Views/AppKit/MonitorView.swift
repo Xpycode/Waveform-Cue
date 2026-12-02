@@ -1,6 +1,5 @@
 import AppKit
 import CueCore
-import UniformTypeIdentifiers
 
 final class MonitorView: NSView {
     var track: AudioTrack? {
@@ -79,12 +78,12 @@ final class MonitorView: NSView {
     }
     var label = CueLabel() { didSet { needsDisplay = true } }
     var frameNumber = 0 { didSet { if oldValue != frameNumber { needsDisplay = true } } }
-    var onOpen: ((URL) -> Void)?
+    var onDrop: (([URL]) -> Void)?
     var onChoose: (() -> Void)?
     var onSeek: ((Int) -> Void)?
     var onScrubChanged: ((Bool) -> Void)?
     var editingEnabled = true
-    var placeholder = "Drop an audio file" { didSet { needsDisplay = true } }
+    var placeholder = "" { didSet { needsDisplay = true } }
     private var path = CGMutablePath() as CGPath
     private var hovered = false
     private var scrubRange: ClosedRange<Double>?
@@ -347,13 +346,8 @@ final class MonitorView: NSView {
         // A clock frame of the trimmed music, as a timeline position (the same frame untrimmed).
         onSeek?(timeline.position(ofClockFrame: CuePicture.scrubFrame(at: p, in: scrubRange, timeline: timeline, layout: layout)))
     }
-    private func file(_ info: NSDraggingInfo) -> URL? {
-        let urls = info.draggingPasteboard.readObjects(forClasses: [NSURL.self],
-            options: [.urlReadingFileURLsOnly: true]) as? [URL]
-        return urls?.count == 1 ? urls?.first : nil
-    }
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-        hovered = editingEnabled && file(sender) != nil
+        hovered = !AudioIngest.fileURLs(in: sender.draggingPasteboard).isEmpty
         needsDisplay = true
         return hovered ? .copy : []
     }
@@ -361,8 +355,9 @@ final class MonitorView: NSView {
     override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
         hovered = false
         needsDisplay = true
-        guard editingEnabled, let url = file(sender) else { return false }
-        onOpen?(url)
+        let urls = AudioIngest.fileURLs(in: sender.draggingPasteboard)
+        guard !urls.isEmpty, let onDrop else { return false }
+        onDrop(urls)
         return true
     }
 }

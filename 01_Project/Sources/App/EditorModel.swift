@@ -36,7 +36,8 @@ final class EditorModel: NSObject, @preconcurrency AVAudioPlayerDelegate {
     /// The playhead: a position of `previewTimeline` (see Playback).
     private(set) var frame = 0
     private(set) var isPlaying = false
-    private(set) var placeholder = "Drop audio files"
+    private static let emptyMonitorPrompt = "Drop audio files or a folder"
+    private(set) var placeholder = EditorModel.emptyMonitorPrompt
     private(set) var status = "Drop tracks or a folder on the queue to begin."
     private(set) var statusHelp: String?
     /// Files still waiting to be read and added, including the one being read.
@@ -419,9 +420,6 @@ final class EditorModel: NSObject, @preconcurrency AVAudioPlayerDelegate {
         present(panel) { [weak self] urls in self?.addAudio(urls) }
     }
 
-    /// A single file dropped on the monitor joins the queue like any other.
-    func load(url: URL) { addAudio([url]) }
-
     /// Adds files and folders to the queue in order. Each file is decoded once on the way in
     /// (its peaks are kept with the job); a decode failure is added as a Failed job.
     func addAudio(_ urls: [URL]) {
@@ -526,7 +524,7 @@ final class EditorModel: NSObject, @preconcurrency AVAudioPlayerDelegate {
             ingestedTrack = nil
             label = CueLabel()
             appearance = savedAppearance
-            placeholder = queue.jobs.isEmpty ? "Drop audio files" : "Select a job in the queue"
+            placeholder = queue.jobs.isEmpty ? Self.emptyMonitorPrompt : "Select a job in the queue"
             return
         }
         label = job.label

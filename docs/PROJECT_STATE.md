@@ -6,7 +6,7 @@ Last updated: 2026-12-02
 
 **Phase:** Implementation. <!-- Phase changed: 2026-11-28 -->
 
-Current machine: **M4 Pro, macOS 15.8.1**. Build 20 is the copy for operator testing. Next is identifying the second EVS countdown mismatch. [Current handoff](sessions/2026-12-02.md#resume)
+Current machine: **M4 Pro, macOS 15.8.1**. Build 21 is ready for a Finder drop check on the monitor. The second EVS countdown comparison is deferred until an identifiable frame is available. [Current handoff](sessions/2026-12-02.md#resume)
 
 **Execution:** [Appearance panes plan](IMPLEMENTATION_PLAN-appearance-panes.md), 13/13 implementation tasks complete. Resume operator and EVS acceptance (PX1) after the show. VoiceOver (PX2) and macOS 27 picture hashes (PX3) remain open. PU1 is approved.
 

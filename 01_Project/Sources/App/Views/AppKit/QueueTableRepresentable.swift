@@ -143,14 +143,14 @@ struct QueueTableRepresentable: NSViewRepresentable {
 
         func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int,
                        proposedDropOperation dropOperation: NSTableView.DropOperation) -> NSDragOperation {
-            guard !QueueDropView.fileURLs(info).isEmpty else { return [] }
+            guard !AudioIngest.fileURLs(in: info.draggingPasteboard).isEmpty else { return [] }
             tableView.setDropRow(-1, dropOperation: .on)
             return .copy
         }
 
         func tableView(_ tableView: NSTableView, acceptDrop info: NSDraggingInfo, row: Int,
                        dropOperation: NSTableView.DropOperation) -> Bool {
-            let urls = QueueDropView.fileURLs(info)
+            let urls = AudioIngest.fileURLs(in: info.draggingPasteboard)
             guard !urls.isEmpty else { return false }
             model.addAudio(urls)
             return true
@@ -259,13 +259,8 @@ final class QueueDropView: NSView {
         ])
     }
 
-    static func fileURLs(_ info: NSDraggingInfo) -> [URL] {
-        (info.draggingPasteboard.readObjects(forClasses: [NSURL.self],
-                                             options: [.urlReadingFileURLsOnly: true]) as? [URL]) ?? []
-    }
-
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-        hovered = !Self.fileURLs(sender).isEmpty
+        hovered = !AudioIngest.fileURLs(in: sender.draggingPasteboard).isEmpty
         return hovered ? .copy : []
     }
 
@@ -273,7 +268,7 @@ final class QueueDropView: NSView {
 
     override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
         hovered = false
-        let urls = Self.fileURLs(sender)
+        let urls = AudioIngest.fileURLs(in: sender.draggingPasteboard)
         guard !urls.isEmpty else { return false }
         onDrop?(urls)
         return true

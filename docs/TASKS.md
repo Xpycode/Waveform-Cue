@@ -11,7 +11,6 @@ Earlier plan, still open on external gates: [IMPLEMENTATION_PLAN.md](IMPLEMENTAT
 ## Backlog
 
 - Finish the EVS ingest check (plan gate X2). On 2026-11-28 the operator confirmed that build 11 AVC-Intra exports ingest and play. Still unreported: 8 mono tracks and channel order, 1080p50 Experimental, the 23:59:55:00 pre-roll start, and the MPEG-2 preset.
-- Make the monitor accept the same drops as the queue sidebar: today it takes exactly one item and none while the selected job is running (review 6.3).
 
 ## Inbox
 
@@ -28,6 +27,10 @@ Earlier plan, still open on external gates: [IMPLEMENTATION_PLAN.md](IMPLEMENTAT
 - 2026-11-28: A queue row's Cancel reported an Accessibility press without cancelling; a pointer click worked (task 6.2). Possibly a reused table cell. Check with VoiceOver before treating it as a bug.
 - 2026-11-28: Ideas offered, not chosen: Undo for Apply to All; Apply to Selected (multi-select); named saved looks.
 
+
+## Closed in build 21
+
+- Files and folders dropped on the monitor join the queue, including during export. [Verification](sessions/2026-12-02.md#monitor-drops-in-build-21)
 
 ## Closed in build 18
 

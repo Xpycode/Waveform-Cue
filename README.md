@@ -2,9 +2,13 @@
 
 A Mac app that turns music files into MXF cue clips for a replay server such as EVS. Each clip shows the whole-track waveform, a close-up that follows the playhead, Elapsed and Remaining clocks, and a title. Every frame can be read on its own while jogging. Tracks go into a queue and export one at a time.
 
+![Waveform Cue showing the Opening Theme waveform, countdown to music end, three queued tracks and MXF export settings](docs/screenshots/waveformcue-overview-dark.png)
+
+[Appearance controls and end warning](docs/screenshots/waveformcue-appearance-dark.png) · [Full-resolution frame from the exported MXF](docs/screenshots/waveformcue-output.png)
+
 ## Use
 
-1. **Add tracks.** Drop audio files or a folder on the queue sidebar or the app icon, or choose **File → Add Audio…** (Command-O). Each track becomes a job in drop order. A folder adds the audio inside it, sorted by name. Finder aliases are followed. Files that are not audio are skipped and counted in the status bar, and a file that cannot be decoded is added as Failed with the decoder's reason.
+1. **Add tracks.** Drop audio files or a folder on the monitor, queue sidebar or app icon, or choose **File → Add Audio…** (Command-O). Each track becomes a job in drop order. A folder adds the audio inside it, sorted by name. Finder aliases are followed. Files that are not audio are skipped and counted in the status bar, and a file that cannot be decoded is added as Failed with the decoder's reason.
 2. **Preview a job.** Select it in the queue. Press **Space** to play or pause, click or drag across a waveform to cue, and use **Left Arrow** and **Right Arrow** to step one frame.
 3. **Set it up in the inspector.** The **Job** tab holds the export settings, markers, loudness and trim. The **Appearance** tab holds the title, clocks, waveforms, end warning and safe zones. **Apply to All** copies shared appearance and export settings to the other jobs that are eligible for editing. Done and running jobs keep their settings. Each track keeps its title text.
 4. **Export.** **Start Queue** (Command-Return) exports every Pending job in list order. **Export Selected** (Command-E) exports only the selected job; on a Done job it exports again under a new name. Each row shows Pending, Preparing, Exporting with a percentage, Done with **Show in Finder**, Failed with the encoder log, or Cancelled. **Cancel** stops a job and leaves no partial file. **Retry** returns a Failed or Cancelled job to Pending.

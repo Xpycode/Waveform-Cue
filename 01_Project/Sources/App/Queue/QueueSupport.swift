@@ -1,5 +1,5 @@
+import AppKit
 import CueCore
-import Foundation
 import UniformTypeIdentifiers
 
 /// App-side wiring for the batch queue: where it is stored and how outputs are named.
@@ -72,6 +72,10 @@ enum AudioIngest {
         var files: [URL] = []
         /// Items skipped because they are not audio.
         var skipped = 0
+    }
+
+    static func fileURLs(in pasteboard: NSPasteboard) -> [URL] {
+        pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
     }
 
     /// Files keep their order; a folder is replaced by its visible files (not its subfolders),
