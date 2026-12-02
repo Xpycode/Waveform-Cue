@@ -333,7 +333,7 @@ final class RenderTests: XCTestCase {
         XCTAssertTrue(standard == Self.render(track, timeline: timeline, position: 25, label: label, appearance: look))
     }
 
-    func testTimelineEntryAt25MatchesFrameEntryAndBaseline() {
+    func testTimelineEntryAt25MatchesFrameEntryAndBaseline() throws {
         let track = BaselineTests.syntheticTrack()
         let timeline = ClipTimeline(duration: track.seconds)
         XCTAssertEqual(timeline.positionCount, track.frames)
@@ -341,7 +341,7 @@ final class RenderTests: XCTestCase {
             for frame in BaselineTests.frames(for: track) {
                 let viaTimeline = Data(Self.render(track, timeline: timeline, position: frame,
                                                    label: item.label, appearance: item.appearance))
-                XCTAssertEqual(BaselineTests.hash(viaTimeline), BaselineTests.expected["\(item.name)@\(frame)"],
+                XCTAssertEqual(BaselineTests.hash(viaTimeline), try BaselineTests.referenceHash("\(item.name)@\(frame)"),
                                "\(item.name)@\(frame)")
             }
         }
@@ -359,15 +359,14 @@ final class RenderTests: XCTestCase {
     }
 
     /// Settings this task adds but does not render yet leave build 10's picture unchanged.
-    func testUnrenderedSettingsKeepBaseline() {
+    func testUnrenderedSettingsKeepBaseline() throws {
         let track = BaselineTests.syntheticTrack()
         var appearance = CueAppearance()
         appearance.dimPlayedCloseUp = false  // build 10's close-up colours; see DimPlayedCloseUpTests
         appearance.showGuides = true
-        appearance.countdownTarget = .musicEnd
         appearance.safeZones = SafeZones(preset: .none, custom: .init(top: 20, bottom: 20))
         let data = BaselineTests.render(track, frame: 625, label: CueLabel(text: "Baseline Track"), appearance: appearance)
-        XCTAssertEqual(BaselineTests.hash(data), BaselineTests.expected["default@625"])
+        XCTAssertEqual(BaselineTests.hash(data), try BaselineTests.referenceHash("default@625"))
     }
 
     func testPlayheadMovesPerFieldAt50() {

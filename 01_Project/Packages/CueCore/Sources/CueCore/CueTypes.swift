@@ -256,6 +256,8 @@ public enum CountdownTarget: String, Codable, Sendable, CaseIterable, Hashable {
 
     public var title: String { self == .fileEnd ? "File end" : "Music end" }
 
+    var clockLabel: String { self == .fileEnd ? "To file end" : "To music end" }
+
     public init(from decoder: Decoder) throws {
         let raw = try? decoder.singleValueContainer().decode(String.self)
         self = raw.flatMap(CountdownTarget.init(rawValue:)) ?? .fileEnd

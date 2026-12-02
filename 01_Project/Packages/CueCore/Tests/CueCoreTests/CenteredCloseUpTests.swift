@@ -127,7 +127,7 @@ final class CenteredCloseUpTests: XCTestCase {
         for frame in [0, track.frames] {
             let image = BaselineTests.render(track, frame: frame, label: CueLabel(text: "Baseline Track"),
                                              appearance: .build10)
-            XCTAssertEqual(BaselineTests.hash(Data(image)), BaselineTests.expected["default@\(frame)"])
+            XCTAssertEqual(BaselineTests.hash(Data(image)), try BaselineTests.referenceHash("default@\(frame)"))
         }
     }
 }

@@ -37,7 +37,8 @@ struct PictureTypography: @unchecked Sendable, Equatable {
     let titleUnit: CueFonts.Metrics
     let clockUnit: CueFonts.Metrics
     let widths: [ClockSize: CGFloat]
-    let labelWidths: [CGFloat]
+    let elapsedLabelWidth: CGFloat
+    let remainingLabelWidth: CGFloat
 
     static let standard = Self(titleName: nil, clockName: nil)
 
@@ -51,10 +52,12 @@ struct PictureTypography: @unchecked Sendable, Equatable {
         widths = Dictionary(uniqueKeysWithValues: ClockSize.allCases.map {
             ($0, CueFonts.metrics(for: clock, size: $0.points).clockWidth)
         })
-        labelWidths = ["Elapsed", "Remaining"].map {
-            let run = CuePicture.line($0, font: title.font(at: M.clockLabelSize), color: CuePicture.dim)
+        func labelWidth(_ text: String) -> CGFloat {
+            let run = CuePicture.line(text, font: title.font(at: M.clockLabelSize), color: CuePicture.dim)
             return CGFloat(CTLineGetTypographicBounds(run, nil, nil, nil)) + M.antialias
         }
+        elapsedLabelWidth = labelWidth("Elapsed")
+        remainingLabelWidth = max(labelWidth(CountdownTarget.fileEnd.clockLabel), labelWidth(CountdownTarget.musicEnd.clockLabel))
     }
 
     static func == (lhs: Self, rhs: Self) -> Bool {
@@ -78,7 +81,7 @@ struct PictureTypography: @unchecked Sendable, Equatable {
     }
 
     func clockWidth(_ size: ClockSize, clock: LeftClock) -> CGFloat {
-        max(widths[size]!, labelWidths[clock == .elapsed ? 0 : 1])
+        max(widths[size]!, clock == .elapsed ? elapsedLabelWidth : remainingLabelWidth)
     }
 
     var detailBelow: CGFloat {
@@ -470,7 +473,7 @@ public enum CuePicture {
         let remainingColor = clocks.isPastTarget ? CueColor.warningRed
             : appearance.remaining.color.blended(toward: .warningRed, fraction: warningFraction)
         if layout.showRemaining {
-            drawClock("Remaining", frame: framesLeft, color: remainingColor, size: layout.remainingSize,
+            drawClock(timeline.target.clockLabel, frame: framesLeft, color: remainingColor, size: layout.remainingSize,
                       labelBaseline: layout.remainingLabelBaseline, right: layout.leftClock != .remaining)
         }
         if layout.showTitle && !label.text.isEmpty {

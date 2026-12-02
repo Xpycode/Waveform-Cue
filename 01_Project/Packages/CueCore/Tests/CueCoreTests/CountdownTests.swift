@@ -84,6 +84,21 @@ final class CountdownTests: XCTestCase {
         XCTAssertFalse(fileEnd.clocks(at: 720).isPastTarget)
     }
 
+    func testCaptionIdentifiesTargetEvenWhenBothClocksReadTheSame() {
+        XCTAssertEqual(CountdownTarget.fileEnd.clockLabel, "To file end")
+        XCTAssertEqual(CountdownTarget.musicEnd.clockLabel, "To music end")
+        let track = Self.track(markers: MusicMarkers(detectedMusicEnd: 30))
+        let file = Self.appearance(target: .fileEnd)
+        let music = Self.appearance(target: .musicEnd)
+        let layout = file.layout
+        let extent = layout.extent(of: .remainingClock)!
+        let caption = CGRect(x: extent.minX, y: layout.remainingLabelBaseline - 8,
+                             width: extent.width, height: CueLayout.Metrics.clockLabelSize + 10)
+        let a = Self.render(track, timeline: Self.timeline(track, file), position: 0, appearance: file)
+        let b = Self.render(track, timeline: Self.timeline(track, music), position: 0, appearance: music)
+        XCTAssertFalse(Self.region(a, caption) == Self.region(b, caption))
+    }
+
     // MARK: - Frame tests
 
     /// Up to the marker, Music end draws Remaining exactly as a clip whose file ended at the
@@ -95,7 +110,11 @@ final class CountdownTests: XCTestCase {
         let cut = ClipTimeline(duration: track.seconds, trim: TrimSettings(outPoint: 26))
         var reference = appearance
         reference.countdownTarget = .fileEnd
-        let clock = appearance.layout.extent(of: .remainingClock)!
+        let layout = appearance.layout
+        let extent = layout.extent(of: .remainingClock)!
+        // Compare the digits below the two different target captions.
+        let clock = CGRect(x: extent.minX, y: extent.minY, width: extent.width,
+                           height: layout.remainingLabelBaseline - CueLayout.Metrics.clockLabelGap / 2 - extent.minY)
         // 400: fade start (250 left, not yet tinted); 401: first tinted; 624 / 625: either side
         // of the 1 s solid-red threshold; 650: the marker.
         for frame in [0, 399, 400, 401, 500, 624, 625, 649, 650] {
@@ -166,7 +185,7 @@ final class CountdownTests: XCTestCase {
         }
     }
 
-    /// No marker, no music, or no tail: Music end and File end draw the same picture.
+    /// Without a tail the targets show identical readings and waveform warnings.
     func testTargetsMatchWithoutATail() {
         let cases: [(String, MusicMarkers)] = [
             ("no marker", .none),
@@ -175,23 +194,26 @@ final class CountdownTests: XCTestCase {
         ]
         for (name, markers) in cases {
             let track = Self.track(markers: markers)
-            let musicEnd = Self.appearance(target: .musicEnd)
-            let fileEnd = Self.appearance(target: .fileEnd)
+            var musicEnd = Self.appearance(target: .musicEnd)
+            var fileEnd = Self.appearance(target: .fileEnd)
+            musicEnd.showRemaining = false
+            fileEnd.showRemaining = false
             for frame in BaselineTests.frames(for: track) + [600, 740] {
                 let a = Self.render(track, timeline: Self.timeline(track, musicEnd), position: frame, appearance: musicEnd)
                 let b = Self.render(track, timeline: Self.timeline(track, fileEnd), position: frame, appearance: fileEnd)
+                XCTAssertEqual(Self.timeline(track, musicEnd).clocks(at: frame), Self.timeline(track, fileEnd).clocks(at: frame))
                 XCTAssertTrue(a == b, "\(name) frame \(frame)")
             }
         }
     }
 
     /// With no markers and File end the frame entry and the timeline entry stay build 10's.
-    func testNoMarkersKeepsBaseline() {
+    func testNoMarkersKeepsBaseline() throws {
         let track = BaselineTests.syntheticTrack()
         for frame in BaselineTests.frames(for: track) {
             let image = Self.render(track, timeline: CuePicture.timeline(for: track, appearance: .build10),
                                     position: frame, appearance: .build10, label: CueLabel(text: "Baseline Track"))
-            XCTAssertEqual(BaselineTests.hash(Data(image)), BaselineTests.expected["default@\(frame)"])
+            XCTAssertEqual(BaselineTests.hash(Data(image)), try BaselineTests.referenceHash("default@\(frame)"))
         }
     }
 

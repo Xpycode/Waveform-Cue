@@ -96,7 +96,7 @@ final class ClockSideTests: XCTestCase {
                     let right = try XCTUnwrap(labelInk(pixels, columns: rightColumns, rows: rows))
                     XCTAssertLessThan(left.lowerBound - leftColumns.lowerBound, 5)
                     XCTAssertLessThan(rightColumns.upperBound - right.upperBound, 5)
-                    // "Remaining" has more ink width than "Elapsed" in the default label font.
+                    // The countdown caption has more ink width than "Elapsed" in the default label font.
                     let (remaining, elapsed) = side == .remaining ? (left, right) : (right, left)
                     XCTAssertGreaterThan(remaining.count, elapsed.count + 15)
                 }

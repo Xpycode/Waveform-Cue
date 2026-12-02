@@ -600,14 +600,16 @@ final class CueLayoutTests: XCTestCase {
             return (CTLineGetBoundsWithOptions(run, .useGlyphPathBounds),
                     CGFloat(CTLineGetTypographicBounds(run, nil, nil, nil)))
         }
-        for text in ["Full track", "Close-up", "Elapsed", "Remaining"] {
+        for text in ["Full track", "Close-up", "Elapsed", "To file end", "To music end"] {
             let (box, _) = bounds(text, font: "HelveticaNeue-Medium")
             XCTAssertLessThanOrEqual(box.maxY / 100, M.labelAscent, text)
             XCTAssertLessThanOrEqual(-box.minY / 100, M.labelDescent, text)
             XCTAssertGreaterThanOrEqual(box.minX, 0, text)
         }
-        XCTAssertLessThanOrEqual(bounds("Remaining", font: "HelveticaNeue-Medium").1 * M.clockLabelSize / 100,
-                                 M.clockLabelSize * 5)
+        for target in CountdownTarget.allCases {
+            XCTAssertLessThanOrEqual(bounds(target.clockLabel, font: "HelveticaNeue-Medium").1 * M.clockLabelSize / 100,
+                                     PictureTypography.standard.clockWidth(.small, clock: .remaining))
+        }
         let (digits, _) = bounds("0123456789:", font: "Menlo")
         XCTAssertLessThanOrEqual(digits.maxY / 100, M.digitAscent)
         XCTAssertLessThanOrEqual(-digits.minY / 100, M.digitDescent)
