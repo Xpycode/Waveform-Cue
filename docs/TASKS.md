@@ -10,6 +10,7 @@ Earlier plan, still open on external gates: [IMPLEMENTATION_PLAN.md](IMPLEMENTAT
 
 ## Backlog
 
+- Improve text contrast in Light appearance. The build 21 toolbar, queue and inspector showed dark labels on dark panels during the [screenshot session](sessions/2026-12-02.md#publication-screenshots).
 - Finish the EVS ingest check (plan gate X2). On 2026-11-28 the operator confirmed that build 11 AVC-Intra exports ingest and play. Still unreported: 8 mono tracks and channel order, 1080p50 Experimental, the 23:59:55:00 pre-roll start, and the MPEG-2 preset.
 
 ## Inbox

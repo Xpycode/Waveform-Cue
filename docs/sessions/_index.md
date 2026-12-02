@@ -2,7 +2,7 @@
 
 | Date | Focus | Outcome |
 | --- | --- | --- |
-| [2026-12-02](2026-12-02.md) | Verify build 20 and repair paths after the project move | Countdown labels verified in preview and MXF. All 344 tests passed. Release built from the renamed folder, and all 17 linked worktrees were repaired. Next is identifying the second EVS clip and comparing the same playback position. |
+| [2026-12-02](2026-12-02.md) | Verify builds 20–21, repair project paths and publish the README | Repaired 17 worktrees, verified monitor drops during export and published three gallery images on GitHub. [Resume on M1 Max](2026-12-02.md#resume-after-github-publication) with the App-Websites draft. |
 | [2026-11-28 (M4 Pro, build 19)](2026-11-28.md#build-19-and-operator-export) | Verify the reported safe-zone steps and record operator feedback | Both steps moved about 10 px in Atlas. Operator export succeeded. [Resume after the show](2026-11-28.md#resume-after-build-19-export) for PX1. |
 | [2026-11-28 (M4 Pro, safe zones)](2026-11-28.md#safe-zone-jump) | Correct the adjacent Bottom percentage jump | Close-up displacement fell from 165 px to 10 px. The preview and MXF agree, and all 343 tests passed. [Resume](2026-11-28.md#resume-after-the-safe-zone-fix). |
 | [2026-11-28 (M4 Pro, panes Wave 4)](2026-11-28.md#appearance-panes-wave-4) | Verify the picture and hand off build 18 | Final wave complete. All 342 tests passed. The release exported an EVS check clip and local main fast-forwarded. [Resume for acceptance](2026-11-28.md#resume-after-appearance-panes-wave-4). |
