@@ -4,7 +4,7 @@
 
 [Safe-zone jump](sessions/evidence/safe-zone-jump/plan.md) is complete. SZ1 passed preview and export verification.
 
-[IMPLEMENTATION_PLAN-appearance-panes.md](IMPLEMENTATION_PLAN-appearance-panes.md) for [specs/appearance-panes-picture-layout.md](specs/appearance-panes-picture-layout.md). All 13 implementation tasks are complete. Build 19 is the current acceptance copy. The operator confirmed export and deferred the rest until after the show. The [acceptance checklist](sessions/evidence/appearance-panes-wave4/acceptance.md) records the results. PU1 was approved. PX1 needs operator and EVS acceptance, PX2 needs VoiceOver and PX3 needs macOS 27.
+[IMPLEMENTATION_PLAN-appearance-panes.md](IMPLEMENTATION_PLAN-appearance-panes.md) for [specs/appearance-panes-picture-layout.md](specs/appearance-panes-picture-layout.md). All 13 implementation tasks are complete. [Build 20](sessions/2026-12-02.md#resume) is the current acceptance copy. The operator confirmed export and deferred the rest until after the show. The [acceptance checklist](sessions/evidence/appearance-panes-wave4/acceptance.md) records the results. PU1 was approved. PX1 needs operator and EVS acceptance, PX2 needs VoiceOver and PX3 needs macOS 27.
 
 Earlier plan, still open on external gates: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for [specs/batch-presets-cue-tools.md](specs/batch-presets-cue-tools.md). Progress 26/26; all tasks done. X1 passed, X2 partly passed; X2–X4 still open. The plan owns task status and evidence.
 
@@ -15,6 +15,7 @@ Earlier plan, still open on external gates: [IMPLEMENTATION_PLAN.md](IMPLEMENTAT
 
 ## Inbox
 
+- Identify the second EVS mismatch from the five-file batch. Record the clip, elapsed position and both readings, then compare the same playback position in the MXF. The music marker explains clip 435A. [First-frame comparison](sessions/2026-11-28.md#build-20-countdown-labels)
 - Check consecutive fields at the head and tail of EVS clip 413A. In two of five build 11 photos, EVS showed a field dot and Remaining 00:24:18 while the burned-in clock read 00:24:19. The other three matched.
 - On a large queue, measure the cost of encoding waveform peaks on the main actor during a queue save. A ten-minute track carries about 640 KB of detail peaks.
 - Recheck the build 11 toolbar report at narrow queue widths with a long filename after the build 13 toolbar changes.

@@ -2,6 +2,7 @@
 
 | Date | Focus | Outcome |
 | --- | --- | --- |
+| [2026-11-27](2026-11-27.md#plan-review-of-the-appearance-and-playhead-round) | Review and correct the next-round plan | Three independent reviews; plan rewritten to 9 tasks with sixteen corrections. Reversed close-up shading added and made the default; control placement approved. No source changed. Next: `/execute` the appearance and playhead plan, Wave 1 (1.1, 1.2, 1.3, 2.2). [Resume](2026-11-27.md#resume-after-plan-review) |
 | [2026-11-27](2026-11-27.md#resume-after-evs-review-and-next-round-planning) | Test build 11 on EVS and plan appearance and zoom | Five jobs Done. EVS clock and spacing findings recorded. Next-round Wave 1 is ready for selection. Build 11 helper acceptance remains pending. |
 | [2026-11-27](2026-11-27.md#execution-session-wave-6-blocked-at-62) | Run Wave 6 | 23/25: 6.1 (247 tests, 0 skips, 3-min exports 27/40 s) and 6.3 (shell-check 10/10, six review fixes, `dada202`) done. 6.2 blocked: Atlas helper stuck on another session's action. Next: recover the helper, finish 6.2, then 6.4. [Resume](2026-11-27.md#resume-after-wave-6-block) |
 | [2026-11-27](2026-11-27.md#execution-session-batch-round-waves-04) | Execute the batch round plan | 18/25 tasks done: CueCore package (227 tests), App Shell, queue with restore, AVC-I presets, markers, safe zones, slate engine; Atlas-verified. Next: collect 4.1, then 5.1, 5.2, Wave 6. [Resume](2026-11-27.md#resume-after-execution-waves-04) |
